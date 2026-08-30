@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anaya Bot Mini App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: #ffffff;
+            font-family: sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        /* Flower / Petal Falling Animation */
+        .petal {
+            position: absolute;
+            top: -10px;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            border-radius: 150% 0 150% 0;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+        .content-box {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio (Alan Walker - On My Way) -->
+    <audio id="bg-music" loop autoplay>
+        <source src="https://cdnsongs.com/music/data/Alan_Walker/On_My_Way/128/1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="content-box">
+        <h1>Welcome to Anaya Bot</h1>
+        <p>Enjoy the vibe & premium experience!</p>
+    </div>
+
+    <script>
+        // Auto-play workaround for mobile browsers
+        document.addEventListener('click', function() {
+            var music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+            }
+        }, { once: true });
+
+        // Generate Falling Flowers / Petals Effect
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Random styling for natural look
+            const size = Math.random() * 10 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${Math.random() * window.innerWidth}px`;
+            petal.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            petal.style.opacity = Math.random();
+
+            document.body.appendChild(petal);
+
+            // Remove petal after animation finishes
+            setTimeout(() => {
+                petal.remove();
+            }, 5000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
